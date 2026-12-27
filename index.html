@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SARTOR Milano | Tailored To Perfection</title>
+<meta name="description" content="SARTOR Milano. Half-canvas Italian tailoring, Super 120s wool, made in our Milano atelier since 1987. Scroll to assemble the suit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101628'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' fill='%23f7f4ee' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee; --bg2:#efe9df; --ink:#141310; --muted:#6f6a60; --line:#ddd5c6;
+  --navy:#16213d; --navy2:#0e1628; --brown:#5a3423; --gold:#a98a5b;
+  --serif:"Bodoni Moda",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+  --cx:63%; --u:min(1vh,1.9vw); --top0:10.5vh;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--navy);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* ---------- cursor ---------- */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:6px;height:6px;background:var(--ink)}
+.cursor-ring{width:36px;height:36px;border:1px solid rgba(20,19,16,.45);display:flex;align-items:center;justify-content:center;transition:width .35s,height .35s,background .35s,border-color .35s}
+.cursor-ring span{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .25s}
+.cursor-ring.is-hover{width:56px;height:56px;background:rgba(22,33,61,.08)}
+.cursor-ring.is-label{width:76px;height:76px;background:var(--navy);border-color:var(--navy)}
+.cursor-ring.is-label span{opacity:1}
+@media(hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+
+/* ---------- preloader ---------- */
+#preloader{position:fixed;inset:0;background:var(--bg);z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#preloader .word{font-family:var(--serif);font-size:clamp(34px,6vw,58px);letter-spacing:.42em;text-indent:.42em;overflow:hidden}
+#preloader .word span{display:inline-block;transform:translateY(110%)}
+#preloader .bar{width:min(260px,60vw);height:1px;background:var(--line);overflow:hidden}
+#preloader .bar i{display:block;height:100%;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+#preloader small{letter-spacing:.34em;text-transform:uppercase;font-size:10px;color:var(--muted)}
+
+/* ---------- nav ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:800;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+header.scrolled{background:rgba(247,244,238,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{max-width:1600px;margin:0 auto;padding:18px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{line-height:1.05}
+.logo b{font-family:var(--serif);font-weight:500;font-size:27px;letter-spacing:.34em}
+.logo b sup{font-size:11px;letter-spacing:0}
+.logo small{display:block;font-size:9px;letter-spacing:.4em;color:var(--muted);margin-top:3px}
+.nav-links{display:flex;gap:clamp(20px,3vw,44px);font-size:14.5px;font-weight:600}
+.nav-links a{position:relative;padding:4px 0}
+.nav-links a sup{font-size:9px;color:var(--muted);margin-left:2px}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-right{display:flex;align-items:center;gap:18px}
+.icon-btn{background:none;border:0;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:5px;font:inherit;font-size:13px;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:999px;padding:15px 28px;font-size:14.5px;font-weight:700;cursor:pointer;transition:background .35s,color .35s,transform .35s;white-space:nowrap}
+.btn .arr{transition:transform .35s}
+.btn:hover{background:var(--navy);border-color:var(--navy)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+.btn.light:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.nav .btn{padding:13px 24px}
+.burger{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.burger i{display:block;width:24px;height:2px;background:var(--ink);transition:.35s}
+.mobile-menu{position:fixed;inset:0;background:var(--navy2);color:#fff;z-index:790;display:flex;flex-direction:column;justify-content:center;padding:90px clamp(24px,7vw,64px);gap:6px;clip-path:inset(0 0 100% 0);transition:clip-path .65s cubic-bezier(.76,0,.24,1);visibility:hidden}
+.mobile-menu.open{clip-path:inset(0 0 0 0);visibility:visible}
+.mobile-menu a{font-family:var(--serif);font-size:clamp(38px,10vw,58px);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:baseline}
+.mobile-menu a small{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--gold)}
+body.menu-open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg);background:#fff}
+body.menu-open .burger i:nth-child(2){opacity:0}
+body.menu-open .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg);background:#fff}
+body.menu-open header{background:transparent;box-shadow:none;backdrop-filter:none}
+body.menu-open .logo,body.menu-open .logo small{color:#fff}
+
+/* ---------- stage / hero assembly ---------- */
+#stage{position:relative;height:100svh;min-height:620px;overflow:hidden;background:
+  radial-gradient(1100px 620px at 72% 38%,#fffdf8 0%,rgba(255,253,248,0) 62%),
+  radial-gradient(800px 500px at 12% 85%,#f1eadd 0%,rgba(241,234,221,0) 60%),var(--bg)}
+.orbits{position:absolute;inset:0;z-index:1;pointer-events:none}
+.orbits svg{width:100%;height:100%}
+.plus{position:absolute;color:#b7ad99;font-weight:300;font-size:20px;z-index:1;pointer-events:none}
+.hero-copy{position:absolute;z-index:5;left:clamp(20px,4.5vw,72px);top:17vh;max-width:min(620px,52vw)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+.eyebrow::after{content:"";height:1px;width:56px;background:#c9bfa9}
+.eyebrow .plusmark{color:var(--gold);font-size:15px;letter-spacing:0}
+h1{font-family:var(--serif);font-weight:500;line-height:.94;margin-top:22px;letter-spacing:-.01em}
+h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .line>span{display:inline-block;will-change:transform}
+h1 .l1{font-size:clamp(58px,8.6vw,138px)}
+h1 .l2{font-size:clamp(58px,8.6vw,138px);font-style:italic;padding-left:1.15em}
+h1 .l2 .to{font-size:.52em;font-style:italic;vertical-align:.62em;margin-right:.08em}
+.hero-sub{margin-top:26px;font-size:clamp(15px,1.25vw,18px);color:#454138;max-width:430px;line-height:1.65}
+.hero-cta{display:flex;align-items:center;gap:30px;margin-top:32px;flex-wrap:wrap}
+.text-link{font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:5px}
+.text-link .play{width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:9px;transition:.35s}
+.text-link:hover .play{background:var(--ink);color:#fff}
+.hero-stats{position:absolute;z-index:5;left:clamp(20px,4.5vw,72px);bottom:9.5vh;display:flex;gap:0}
+.hero-stats div{padding:0 26px;border-left:1px solid var(--line)}
+.hero-stats div:first-child{padding-left:0;border-left:0}
+.hero-stats b{display:block;font-size:14.5px}
+.hero-stats span{font-size:12.5px;color:var(--muted)}
+.scroll-hint{position:absolute;z-index:5;left:clamp(20px,4.5vw,72px);bottom:3.2vh;display:flex;align-items:center;gap:14px;font-size:13px;font-weight:700;line-height:1.3}
+.scroll-hint span{color:var(--muted);font-weight:500;display:block}
+.scroll-hint .ring{width:46px;height:46px;border:1px solid #c9bfa9;border-radius:50%;display:grid;place-items:center;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.crafted{position:absolute;z-index:4;bottom:4.4vh;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.5em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.swatches{position:absolute;z-index:5;right:clamp(20px,4vw,64px);bottom:8.5vh;display:flex;gap:14px;align-items:flex-end;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);border:1px solid var(--line);padding:14px 16px}
+.swatches figure{text-align:left}
+.swatches .sw{width:74px;height:52px;border:1px solid rgba(0,0,0,.08);overflow:hidden}
+.swatches .sw img{width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(2.6)}
+.swatches figcaption{font-size:11px;font-weight:600;margin-top:7px;color:#454138}
+.swatches .season{border-left:1px solid var(--line);padding-left:16px;text-align:left}
+.swatches .season b{font-family:var(--serif);font-size:30px;font-weight:500;display:block;line-height:1}
+.swatches .season span{font-size:11.5px;color:var(--muted)}
+
+/* pieces: base position = assembled outfit */
+.piece{position:absolute;left:var(--cx);z-index:6;will-change:transform;pointer-events:none}
+.piece img{width:100%;height:auto;filter:drop-shadow(0 24px 24px rgba(30,26,18,.16))}
+#piece-trousers{width:calc(20.5*var(--u));top:calc(var(--top0) + 32.2*var(--u));z-index:6}
+#piece-shirt{width:calc(24.2*var(--u));top:calc(var(--top0) - 1.4*var(--u));z-index:7}
+#piece-tie{width:calc(5.4*var(--u));top:calc(var(--top0) + 3.8*var(--u));z-index:8}
+#piece-jacket{width:calc(30*var(--u));top:var(--top0);z-index:9}
+.outfit-shadow{position:absolute;z-index:2;left:var(--cx);top:calc(var(--top0) + 80*var(--u));width:calc(34*var(--u));height:calc(4.5*var(--u));transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(28,24,16,.28),rgba(28,24,16,0) 68%);opacity:0}
+.piece-label{position:absolute;z-index:10;font-size:13px;line-height:1.45;pointer-events:none}
+.piece-label b{font-weight:700}
+.piece-label span{display:block;color:var(--muted);font-size:12.5px}
+.piece-label::before{content:"";position:absolute;background:#c9bfa9}
+#label-jacket{left:35.5%;top:21vh}
+#label-shirt{right:6.5%;top:19vh}
+#label-tie{left:64.5%;top:56vh}
+#label-trousers{right:7.5%;top:66vh}
+#label-jacket::before{left:6px;top:52px;width:1px;height:64px}
+#label-shirt::before{left:-52px;top:10px;width:42px;height:1px}
+#label-tie::before{left:-8px;top:-26px;width:1px;height:20px}
+#label-trousers::before{left:6px;top:-74px;width:1px;height:66px}
+.rail{position:absolute;z-index:10;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.rail .rail-word{writing-mode:vertical-rl;font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
+.rail .track{width:1px;height:150px;background:var(--line);position:relative;overflow:hidden}
+.rail .track i{position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:top}
+.rail .num{font-size:12px;font-weight:700;color:#bdb29c;transition:color .3s,transform .3s}
+.rail .num.on{color:var(--ink);transform:scale(1.25)}
+.step-caption{position:absolute;z-index:10;left:clamp(20px,4.5vw,72px);bottom:3.2vh;font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;opacity:0}
+.step-caption em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:19px;font-weight:500;margin-left:10px}
+.gentleman{position:absolute;z-index:11;left:var(--cx);top:8.5vh;height:86vh;aspect-ratio:2/3;border-radius:999px 999px 20px 20px;overflow:hidden;opacity:0;box-shadow:0 40px 80px rgba(30,26,18,.22)}
+.gentleman img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.finale-copy{position:absolute;z-index:12;left:clamp(20px,4.5vw,72px);top:50%;transform:translateY(-50%);max-width:min(480px,44vw);opacity:0;visibility:hidden}
+.finale-copy h2{font-family:var(--serif);font-weight:500;font-size:clamp(42px,4.6vw,72px);line-height:1.04;margin:18px 0 20px}
+.finale-copy h2 em{font-style:italic}
+.finale-copy p{color:#454138;font-size:16.5px;line-height:1.7;max-width:420px}
+.finale-copy .hero-cta{margin-top:30px}
+.finale-price{margin-top:26px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.finale-price b{color:var(--ink);font-size:15px}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--navy2);color:#e9e2d2;overflow:hidden;padding:20px 0;border-block:1px solid var(--navy2)}
+.marquee-track{display:flex;width:max-content;animation:scrollx 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:var(--serif);font-size:22px;padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marquee-track i{color:var(--gold);font-style:normal;font-size:13px}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section.block{max-width:1600px;margin:0 auto;padding:clamp(80px,10vw,150px) clamp(20px,4.5vw,72px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(44px,5vw,72px)}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(42px,5.4vw,80px);line-height:1.02;margin-top:18px}
+.sec-head h2 em{font-style:italic}
+.sec-head p{max-width:400px;color:#454138;line-height:1.7;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,36px)}
+.card{background:linear-gradient(180deg,#fffdf8,#f0e9db);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s;cursor:pointer}
+.card:hover{transform:translateY(-10px);box-shadow:0 34px 60px rgba(30,26,18,.16)}
+.card .imgwrap{height:clamp(380px,38vw,540px);display:flex;align-items:flex-end;justify-content:center;padding-top:34px;position:relative;overflow:hidden}
+.card .imgwrap::after{content:"";position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:56%;height:26px;background:radial-gradient(ellipse,rgba(28,24,16,.24),transparent 68%)}
+.card .imgwrap img{height:100%;width:auto;max-width:82%;object-fit:contain;object-position:bottom;transition:transform .7s cubic-bezier(.22,1,.36,1);position:relative;z-index:1}
+.card:hover .imgwrap img{transform:scale(1.045) rotate(-.6deg)}
+.card .tag{position:absolute;top:18px;left:18px;z-index:2;background:rgba(255,255,255,.85);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.card .meta{padding:24px 26px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid var(--line);background:rgba(255,255,255,.5)}
+.card h3{font-family:var(--serif);font-weight:500;font-size:27px;line-height:1.12}
+.card .meta p{color:var(--muted);font-size:13.5px;margin-top:6px}
+.card .price{text-align:right;white-space:nowrap}
+.card .price small{display:block;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.card .price b{font-size:18px}
+.card .go{width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:.35s;flex:none}
+.card:hover .go{background:var(--ink);color:#fff;transform:rotate(-38deg)}
+
+/* craft */
+.craft{background:var(--bg2);border-block:1px solid var(--line)}
+.craft-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,5vw,84px);align-items:start}
+.craft-img{border-radius:24px;overflow:hidden;position:sticky;top:110px;box-shadow:0 30px 60px rgba(30,26,18,.18)}
+.craft-img img{width:100%;height:clamp(420px,52vw,680px);object-fit:cover;transform:scale(1.12)}
+.craft-img figcaption{position:absolute;left:20px;bottom:20px;background:rgba(14,22,40,.72);color:#fff;backdrop-filter:blur(8px);padding:12px 18px;border-radius:14px;font-size:13px}
+.craft-img figcaption b{font-family:var(--serif);font-size:18px;font-weight:500;display:block}
+.step{display:grid;grid-template-columns:84px 1fr;gap:22px;padding:30px 22px;border-top:1px solid #d8cfba;border-radius:16px;transition:background .4s,transform .4s}
+.step:last-child{border-bottom:1px solid #d8cfba}
+.step:hover{background:#fffdf8;transform:translateX(8px)}
+.step .no{font-family:var(--serif);font-style:italic;font-size:40px;color:var(--gold);line-height:1}
+.step h3{font-family:var(--serif);font-weight:500;font-size:28px;margin-bottom:8px}
+.step p{color:#454138;line-height:1.7;font-size:15.5px;max-width:520px}
+.step .when{margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats div{padding:clamp(34px,4vw,58px) 26px;text-align:center;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{font-family:var(--serif);font-weight:500;font-size:clamp(44px,4.6vw,72px);display:block;line-height:1}
+.stats span{color:var(--muted);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;display:block;margin-top:12px}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,36px)}
+.quote{background:#fffdf8;border:1px solid var(--line);border-radius:22px;padding:36px 32px;display:flex;flex-direction:column;gap:22px;transition:transform .5s,box-shadow .5s}
+.quote:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 28px 50px rgba(30,26,18,.13)}
+.quote .mark{font-family:var(--serif);font-size:64px;line-height:.5;color:var(--gold)}
+.quote p{font-family:var(--serif);font-size:21.5px;line-height:1.45;flex:1}
+.quote footer{display:flex;align-items:center;gap:14px}
+.quote .ava{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:18px;flex:none}
+.quote footer b{display:block;font-size:14.5px}
+.quote footer span{color:var(--muted);font-size:12.5px}
+.stars{color:var(--gold);letter-spacing:3px;font-size:13px}
+
+/* appointment */
+.appt{background:var(--navy2);color:#f2ecdd;position:relative;overflow:hidden}
+.appt::before{content:"SARTOR";position:absolute;right:-2%;top:2%;font-family:var(--serif);font-size:clamp(120px,20vw,320px);letter-spacing:.08em;color:rgba(255,255,255,.045);line-height:1;pointer-events:none}
+.appt-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center;position:relative}
+.appt h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,5.4vw,82px);line-height:1.03;margin:18px 0 22px}
+.appt h2 em{font-style:italic;color:#d8c294}
+.appt .eyebrow{color:#d8c294}
+.appt p.lead{color:#c9c2ae;line-height:1.75;font-size:16.5px;max-width:480px}
+.appt-points{margin-top:34px;display:grid;gap:14px}
+.appt-points li{list-style:none;display:flex;gap:14px;align-items:center;font-size:15px}
+.appt-points i{width:26px;height:26px;border:1px solid rgba(216,194,148,.6);border-radius:50%;display:grid;place-items:center;color:#d8c294;font-size:11px;font-style:normal;flex:none}
+form.book{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(26px,3vw,42px);backdrop-filter:blur(10px)}
+form.book h3{font-family:var(--serif);font-weight:500;font-size:30px;margin-bottom:6px}
+form.book>p{color:#b7b09c;font-size:14px;margin-bottom:26px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#d8c294;margin-bottom:9px}
+.field input,.field select{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:15px 16px;color:#fff;font:inherit;font-size:15px;transition:border-color .3s,background .3s}
+.field select option{color:#141310}
+.field input::placeholder{color:#8f8977}
+.field input:focus,.field select:focus{outline:none;border-color:#d8c294;background:rgba(255,255,255,.11)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.book .btn{width:100%;justify-content:center;margin-top:6px}
+.form-ok{display:none;text-align:center;padding:30px 6px}
+.form-ok .tick{width:70px;height:70px;margin:0 auto 20px;border:1px solid #d8c294;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#d8c294}
+.form-ok h4{font-family:var(--serif);font-weight:500;font-size:30px;margin-bottom:10px}
+.form-ok p{color:#c9c2ae;line-height:1.7;font-size:15px}
+
+/* footer */
+footer.site{background:#0a0f1d;color:#b7b09c}
+.foot{max-width:1600px;margin:0 auto;padding:clamp(64px,8vw,110px) clamp(20px,4.5vw,72px) 36px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot .logo b{color:#fff}
+.foot-top p{margin-top:18px;line-height:1.75;font-size:14.5px;max-width:320px}
+.foot h4{color:#fff;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:20px}
+.foot ul{list-style:none;display:grid;gap:12px;font-size:14.5px}
+.foot ul a{transition:color .3s,padding-left .3s}
+.foot ul a:hover{color:#fff;padding-left:6px}
+.foot-word{font-family:var(--serif);font-size:clamp(64px,13.5vw,220px);letter-spacing:.18em;text-align:center;line-height:1.05;color:rgba(255,255,255,.92);padding:44px 0 10px;white-space:nowrap}
+.foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12.5px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1180px){
+  .piece-label{display:none}
+  .swatches{display:none}
+  .crafted{display:none}
+}
+@media(max-width:980px){
+  .nav-links,.nav-right .icon-btn{display:none}
+  .burger{display:flex}
+  .cards,.quotes{grid-template-columns:1fr}
+  .card .imgwrap{height:460px}
+  .craft-grid,.appt-grid{grid-template-columns:1fr}
+  .craft-img{position:relative;top:0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats div:nth-child(3){border-left:0}
+  .stats div{border-top:1px solid var(--line)}
+  .stats div:nth-child(-n+2){border-top:0}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  :root{--cx:50%;--top0:23vh;--u:min(.92vh,1.85vw)}
+  .nav .btn{display:none}
+  .hero-copy{top:11.5vh;max-width:92vw;z-index:12}
+  h1 .l1,h1 .l2{font-size:clamp(52px,15.5vw,84px)}
+  .hero-sub{font-size:14.5px;max-width:340px;margin-top:16px}
+  .hero-cta{margin-top:20px;gap:18px}
+  .hero-cta .btn{padding:13px 22px;font-size:13.5px}
+  .hero-stats{display:none}
+  .scroll-hint{bottom:2.6vh}
+  .rail{right:12px}
+  .rail .track{height:96px}
+  .rail .rail-word{display:none}
+  .gentleman{top:auto;bottom:4vh;height:64vh}
+  .finale-copy{top:13vh;transform:none;max-width:92vw;text-align:left}
+  .finale-copy h2{font-size:clamp(38px,11vw,54px)}
+  .finale-copy p{font-size:15px;max-width:340px}
+  .step{grid-template-columns:56px 1fr;padding:24px 8px}
+  .step .no{font-size:30px}
+  .field-row{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .foot-word{letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.scroll-hint .ring{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<noscript><style>#preloader{display:none}.finale-copy{opacity:1;visibility:visible}</style></noscript>
+</head>
+<body>
+
+<div id="preloader" aria-hidden="true">
+  <div class="word"><span>S</span><span>A</span><span>R</span><span>T</span><span>O</span><span>R</span></div>
+  <div class="bar"><i></i></div>
+  <small>Milano, Est. 1987</small>
+</div>
+
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span>View</span></div>
+
+<header id="header">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Sartor Milano home"><b>SARTOR<sup>®</sup></b><small>MILANO, EST. 1987</small></a>
+    <div class="nav-links">
+      <a href="#collection" class="active">Collection<sup>04</sup></a>
+      <a href="#craft">Craft</a>
+      <a href="#collection">Lookbook</a>
+      <a href="#voices">Journal</a>
+      <a href="#appointment">About</a>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Bag, 0 items">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>0
+      </button>
+      <a class="btn magnetic" href="#appointment">Book Appointment <span class="arr">→</span></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#collection">Collection <small>04</small></a>
+  <a href="#craft">Craft <small>Atelier</small></a>
+  <a href="#voices">Journal <small>Voices</small></a>
+  <a href="#appointment">Book Appointment <small>→</small></a>
+</div>
+
+<main id="top">
+<!-- ============ ASSEMBLY STAGE ============ -->
+<section id="stage" aria-label="Scroll to assemble the Sartor suit">
+  <div class="orbits" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M880 90 C 1150 20, 1400 180, 1380 430 C 1365 620, 1180 760, 940 720" stroke="#c9bfa9" stroke-width="1.2" stroke-dasharray="5 7"/>
+      <path d="M700 700 C 820 560, 1050 520, 1180 620" stroke="#d8cfba" stroke-width="1.2" stroke-dasharray="4 7"/>
+      <circle cx="1010" cy="120" r="3.5" fill="#a98a5b"/>
+      <circle cx="1378" cy="430" r="3.5" fill="#a98a5b"/>
+      <circle cx="700" cy="700" r="3" fill="#a98a5b"/>
+    </svg>
+  </div>
+  <span class="plus" style="left:46%;top:14%" aria-hidden="true">+</span>
+  <span class="plus" style="right:9%;top:36%" aria-hidden="true">+</span>
+  <span class="plus" style="left:37%;top:68%" aria-hidden="true">+</span>
+  <span class="plus" style="right:22%;bottom:12%" aria-hidden="true">+</span>
+
+  <div class="hero-copy" id="heroCopy">
+    <p class="eyebrow"><span class="plusmark">+</span> SS25, The Tailoring Collection</p>
+    <h1 aria-label="Tailored To Perfection">
+      <span class="line l1"><span>Tailored</span></span>
+      <span class="line l2"><span><span class="to">To</span>Perfection</span></span>
+    </h1>
+    <p class="hero-sub">A study in proportion, precision and quiet confidence. Where classic craftsmanship meets contemporary movement.</p>
+    <div class="hero-cta">
+      <a class="btn magnetic" href="#collection">Explore the Collection <span class="arr">→</span></a>
+      <a class="text-link" href="#craft">Discover Our Craft <span class="play">▶</span></a>
+    </div>
+  </div>
+
+  <div class="outfit-shadow" id="outfitShadow" aria-hidden="true"></div>
+
+  <div class="piece" id="piece-trousers"><img src="assets/trousers-a.webp" alt="Charcoal pleated tailored trousers" width="413" height="991"></div>
+  <div class="piece" id="piece-shirt"><img src="assets/shirt-a.webp" alt="White cotton poplin dress shirt" width="719" height="949"></div>
+  <div class="piece" id="piece-tie"><img src="assets/tie-a.webp" alt="Dark brown silk tie" width="220" height="999"></div>
+  <div class="piece" id="piece-jacket"><img src="assets/jacket-a.webp" alt="Navy wool suit jacket, half-canvas with notch lapel" width="719" height="964"></div>
+
+  <p class="piece-label" id="label-jacket"><b>01, Wool Suit Jacket</b><span>Half-canvas, notch lapel</span></p>
+  <p class="piece-label" id="label-shirt"><b>02, Cotton Poplin Shirt</b><span>Spread collar, mother-of-pearl</span></p>
+  <p class="piece-label" id="label-tie"><b>03, Silk Tie</b><span>Hand-rolled edge, 8cm</span></p>
+  <p class="piece-label" id="label-trousers"><b>04, Pleated Trousers</b><span>High-rise, tapered fit</span></p>
+
+  <div class="gentleman" id="gentleman"><img src="assets/gentleman.webp" alt="Gentleman wearing the assembled Sartor navy suit with brown silk tie" width="900" height="1350"></div>
+
+  <div class="finale-copy" id="finaleCopy">
+    <p class="eyebrow"><span class="plusmark">+</span> The Complete Silhouette</p>
+    <h2>Worn, it becomes <em>character.</em></h2>
+    <p>Four pieces, one posture. Cut in Milano from Super 120s Italian wool and finished by hand, the Sartor suit is built around the man, never the other way round.</p>
+    <div class="hero-cta">
+      <a class="btn magnetic" href="#appointment">Book a Fitting <span class="arr">→</span></a>
+      <a class="text-link" href="#collection">View Collection</a>
+    </div>
+    <p class="finale-price">Made to measure, from <b>€1,450</b></p>
+  </div>
+
+  <div class="hero-stats" id="heroStats">
+    <div><b>01 / Half-Canvas</b><span>Hand-finished lapels</span></div>
+    <div><b>02 / Italian Wool</b><span>Super 120s, Biella</span></div>
+    <div><b>03 / Made in Italy</b><span>Atelier Milano</span></div>
+  </div>
+
+  <div class="swatches" id="swatches" aria-hidden="true">
+    <figure><div class="sw"><img src="assets/jacket-a.webp" alt=""></div><figcaption>Navy Wool</figcaption></figure>
+    <figure><div class="sw"><img src="assets/shirt-a.webp" alt=""></div><figcaption>White Poplin</figcaption></figure>
+    <figure><div class="sw"><img src="assets/tie-a.webp" alt=""></div><figcaption>Bordeaux Silk</figcaption></figure>
+    <div class="season"><b>SS25</b><span>New Season →</span></div>
+  </div>
+
+  <div class="scroll-hint" id="scrollHint">
+    <span class="ring">↓</span>
+    <div>Scroll<span>to assemble</span></div>
+  </div>
+  <p class="crafted" id="crafted">Crafted in Milano, Worn Worldwide</p>
+
+  <p class="step-caption" id="stepCaption">Step 01 <em>The trousers set the line</em></p>
+
+  <div class="rail" aria-hidden="true">
+    <span class="rail-word">Scroll to assemble, 001</span>
+    <div class="track"><i id="railFill"></i></div>
+    <span class="num on" data-step="0">01</span>
+    <span class="num" data-step="1">02</span>
+    <span class="num" data-step="2">03</span>
+    <span class="num" data-step="3">04</span>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Half-Canvas Construction <i>✦</i></span><span>Super 120s Italian Wool <i>✦</i></span>
+    <span>Hand-Finished Lapels <i>✦</i></span><span>Made in Milano <i>✦</i></span>
+    <span>Three Fittings, One Silhouette <i>✦</i></span><span>Est. 1987 <i>✦</i></span>
+  </div>
+</div>
+
+<!-- ============ COLLECTION ============ -->
+<section class="block" id="collection">
+  <div class="sec-head" data-reveal>
+    <div>
+      <p class="eyebrow"><span class="plusmark">+</span> The Collection, SS25</p>
+      <h2>Three silhouettes,<br><em>one standard.</em></h2>
+    </div>
+    <p>Every Sartor suit begins as cloth from Biella and ends as posture. Choose the line, we build the rest around you in three fittings.</p>
+  </div>
+  <div class="cards">
+    <article class="card" data-reveal data-cursor="View">
+      <div class="imgwrap"><span class="tag">Signature</span><img src="assets/look-navy-a.webp" alt="Navy single-breasted suit with white shirt and brown tie" width="578" height="1466" loading="lazy"></div>
+      <div class="meta">
+        <div><h3>The Milano Navy</h3><p>Single-breasted, Super 120s wool, half-canvas</p></div>
+        <div class="price"><small>From</small><b>€1,450</b></div>
+        <span class="go">→</span>
+      </div>
+    </article>
+    <article class="card" data-reveal data-cursor="View">
+      <div class="imgwrap"><span class="tag">Ceremony</span><img src="assets/look-charcoal-a.webp" alt="Charcoal double-breasted suit with light blue shirt and navy tie" width="592" height="1465" loading="lazy"></div>
+      <div class="meta">
+        <div><h3>The Charcoal Double</h3><p>Double-breasted, peak lapel, flannel wool</p></div>
+        <div class="price"><small>From</small><b>€1,690</b></div>
+        <span class="go">→</span>
+      </div>
+    </article>
+    <article class="card" data-reveal data-cursor="View">
+      <div class="imgwrap"><span class="tag">Summer</span><img src="assets/look-beige-a.webp" alt="Beige linen summer suit with open-collar white shirt" width="589" height="1463" loading="lazy"></div>
+      <div class="meta">
+        <div><h3>The Riviera Linen</h3><p>Unstructured, breathable linen, patch pockets</p></div>
+        <div class="price"><small>From</small><b>€1,290</b></div>
+        <span class="go">→</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CRAFT ============ -->
+<div class="craft" id="craft">
+  <section class="block">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="plusmark">+</span> The Craft</p>
+        <h2>Cut by hand,<br><em>fitted by eye.</em></h2>
+      </div>
+      <p>Thirty-eight years at the same cutting table. No pattern is ever reused, because no two men stand the same way.</p>
+    </div>
+    <div class="craft-grid">
+      <figure class="craft-img" data-reveal>
+        <img id="atelierImg" src="assets/atelier.webp" alt="Master tailor chalk-marking navy wool cloth in the Sartor atelier" width="1600" height="1066" loading="lazy">
+        <figcaption><b>Atelier Sartor</b>Via Montenapoleone, Milano</figcaption>
+      </figure>
+      <div>
+        <article class="step" data-reveal>
+          <span class="no">01</span>
+          <div><h3>The Consultation</h3><p>We talk first: how you move, where the suit will live, what it must say before you speak. Then twenty-seven measurements, taken standing, seated and in motion.</p><p class="when">Day 01, 45 minutes</p></div>
+        </article>
+        <article class="step" data-reveal>
+          <span class="no">02</span>
+          <div><h3>Cloth and Cut</h3><p>Your cloth is chosen from over four hundred Italian fabrics, chalked by hand and cut with shears that have served the house since 1987.</p><p class="when">Week 01, Atelier</p></div>
+        </article>
+        <article class="step" data-reveal>
+          <span class="no">03</span>
+          <div><h3>The Fittings</h3><p>Three fittings shape the canvas to your shoulder, your stance, your stride. The lapel learns to roll exactly where it should.</p><p class="when">Weeks 02 to 04</p></div>
+        </article>
+        <article class="step" data-reveal>
+          <span class="no">04</span>
+          <div><h3>The Finishing</h3><p>Buttonholes sewn by hand, lining set, name embroidered inside the breast pocket. Pressed once, worn for decades.</p><p class="when">Week 05, Delivery</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ STATS ============ -->
+<section class="block" style="padding-top:0;padding-bottom:0">
+  <div class="stats" data-reveal>
+    <div><b><span data-count="38">0</span></b><span>Years of Tailoring</span></div>
+    <div><b><span data-count="4200">0</span>+</b><span>Suits Delivered</span></div>
+    <div><b><span data-count="27">0</span></b><span>Measurements Taken</span></div>
+    <div><b><span data-count="400">0</span>+</b><span>Italian Fabrics</span></div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="block" id="voices">
+  <div class="sec-head" data-reveal>
+    <div>
+      <p class="eyebrow"><span class="plusmark">+</span> Worn Worldwide</p>
+      <h2>Quiet confidence,<br><em>spoken softly.</em></h2>
+    </div>
+    <p>From boardrooms in Frankfurt to weddings in Kyoto, the suit arrives before the introduction.</p>
+  </div>
+  <div class="quotes">
+    <article class="quote" data-reveal>
+      <span class="mark">“</span>
+      <p>I have worn suits for thirty years. Nothing has ever sat on my shoulders like this. It does not feel tailored, it feels inevitable.</p>
+      <div class="stars">★★★★★</div>
+      <footer><span class="ava">A</span><div><b>Alessandro Moretti</b><span>Architect, Milano</span></div></footer>
+    </article>
+    <article class="quote" data-reveal>
+      <span class="mark">“</span>
+      <p>Three fittings, zero guesswork. On my wedding day the jacket moved like it was part of me. The photographs prove it.</p>
+      <div class="stars">★★★★★</div>
+      <footer><span class="ava">J</span><div><b>James Whitmore</b><span>Finance Director, London</span></div></footer>
+    </article>
+    <article class="quote" data-reveal>
+      <span class="mark">“</span>
+      <p>The navy Milano is my signature now. Clients notice the suit, then they listen. That order matters more than people admit.</p>
+      <div class="stars">★★★★★</div>
+      <footer><span class="ava">K</span><div><b>Kenji Nakamura</b><span>Hotelier, Kyoto</span></div></footer>
+    </article>
+  </div>
+</section>
+
+<!-- ============ APPOINTMENT ============ -->
+<div class="appt" id="appointment">
+  <section class="block">
+    <div class="appt-grid">
+      <div data-reveal>
+        <p class="eyebrow"><span class="plusmark">+</span> Private Appointments</p>
+        <h2>Your fitting<br>begins with <em>a conversation.</em></h2>
+        <p class="lead">One client at a time, espresso on arrival, the full cloth library open. Tell us when, and the atelier is yours for the hour.</p>
+        <ul class="appt-points">
+          <li><i>✓</i> 45 minute private consultation</li>
+          <li><i>✓</i> 400+ Italian fabrics to handle</li>
+          <li><i>✓</i> No obligation, no pressure</li>
+          <li><i>✓</i> Delivery in five weeks</li>
+        </ul>
+      </div>
+      <form class="book" id="bookForm" data-reveal novalidate>
+        <h3>Book Appointment</h3>
+        <p>We reply within one working day to confirm your hour.</p>
+        <div class="field-row">
+          <div class="field"><label for="fName">Full Name</label><input id="fName" name="name" type="text" placeholder="Your name" required autocomplete="name"></div>
+          <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="fDate">Preferred Date</label><input id="fDate" name="date" type="date" required></div>
+          <div class="field"><label for="fService">Service</label>
+            <select id="fService" name="service">
+              <option>Made to Measure Suit</option>
+              <option>Wedding Commission</option>
+              <option>Shirt and Tie Fitting</option>
+              <option>Alteration and Care</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn light magnetic" type="submit">Request Appointment <span class="arr">→</span></button>
+        <div class="form-ok" id="formOk" role="status">
+          <div class="tick">✓</div>
+          <h4>Grazie, <span id="okName">friend</span>.</h4>
+          <p>Your request is with the atelier. We will confirm your fitting hour by email within one working day.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="foot">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="#top"><b>SARTOR<sup>®</sup></b><small>MILANO, EST. 1987</small></a>
+        <p>Half-canvas Italian tailoring from Via Montenapoleone. Cut by hand, fitted by eye, worn worldwide.</p>
+      </div>
+      <div>
+        <h4>Collection</h4>
+        <ul><li><a href="#collection">The Milano Navy</a></li><li><a href="#collection">The Charcoal Double</a></li><li><a href="#collection">The Riviera Linen</a></li><li><a href="#collection">Shirts and Silk</a></li></ul>
+      </div>
+      <div>
+        <h4>Atelier</h4>
+        <ul><li><a href="#craft">The Craft</a></li><li><a href="#voices">Journal</a></li><li><a href="#appointment">Appointments</a></li><li><a href="#top">Scroll to Assemble</a></li></ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul><li>Via Montenapoleone 8</li><li>20121 Milano, Italia</li><li>Tue to Sat, 10:00 to 19:00</li><li>atelier@sartor.example</li></ul>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">SARTOR</div>
+    <div class="foot-bottom">
+      <span>© 2025 SARTOR Milano. All rights reserved.</span>
+      <span>Portfolio concept site. Crafted in Milano, worn worldwide.</span>
+      <span>Privacy / Terms</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* marquee duplicate for seamless loop */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* nav scroll state + mobile menu */
+  var header = document.getElementById("header");
+  window.addEventListener("scroll", function(){
+    header.classList.toggle("scrolled", window.scrollY > 40);
+  }, {passive:true});
+  var burger = document.getElementById("burger"), menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  menu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      menu.classList.remove("open"); document.body.classList.remove("menu-open");
+      burger.setAttribute("aria-expanded","false");
+    });
+  });
+
+  /* booking form (demo) */
+  var form = document.getElementById("bookForm");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName"), email = document.getElementById("fEmail"), date = document.getElementById("fDate");
+    var bad = [name,email,date].filter(function(f){ return !f.value || (f.type==="email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value)); });
+    if(bad.length){ bad[0].focus(); bad[0].style.borderColor = "#e08a7a"; return; }
+    document.getElementById("okName").textContent = name.value.trim().split(" ")[0];
+    Array.prototype.forEach.call(form.children, function(el){ if(el.id !== "formOk") el.style.display = "none"; });
+    document.getElementById("formOk").style.display = "block";
+  });
+
+  if(!window.gsap){ document.getElementById("preloader").style.display = "none"; return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- custom cursor ---------- */
+  if(fine){
+    var dot = document.querySelector(".cursor-dot"), ring = document.querySelector(".cursor-ring");
+    var mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
+    addEventListener("mousemove", function(e){ mx = e.clientX; my = e.clientY;
+      dot.style.transform = "translate(" + (mx-3) + "px," + (my-3) + "px)"; });
+    (function loop(){ rx += (mx-rx)*.16; ry += (my-ry)*.16;
+      ring.style.transform = "translate(" + (rx-ring.offsetWidth/2) + "px," + (ry-ring.offsetHeight/2) + "px)";
+      requestAnimationFrame(loop); })();
+    document.querySelectorAll("a,button,.card,.step,input,select").forEach(function(el){
+      el.addEventListener("mouseenter", function(){
+        if(el.dataset && el.dataset.cursor){ ring.querySelector("span").textContent = el.dataset.cursor; ring.classList.add("is-label"); }
+        else ring.classList.add("is-hover");
+      });
+      el.addEventListener("mouseleave", function(){ ring.classList.remove("is-hover","is-label"); });
+    });
+    /* magnetic buttons */
+    document.querySelectorAll(".magnetic").forEach(function(el){
+      el.addEventListener("mousemove", function(e){
+        var r = el.getBoundingClientRect();
+        gsap.to(el, {x:(e.clientX-r.left-r.width/2)*.25, y:(e.clientY-r.top-r.height/2)*.35, duration:.4, ease:"power3.out"});
+      });
+      el.addEventListener("mouseleave", function(){ gsap.to(el,{x:0,y:0,duration:.6,ease:"elastic.out(1,.45)"}); });
+    });
+  }
+
+  /* ---------- pieces: center them on --cx ---------- */
+  var pieces = ["#piece-trousers","#piece-shirt","#piece-tie","#piece-jacket"];
+  gsap.set(pieces, {xPercent:-50});
+  gsap.set("#gentleman", {xPercent:-50, clipPath:"inset(100% 0% 0% 0%)"});
+
+  /* idle float on inner images (scrub owns the wrappers) */
+  if(!reduced){
+    pieces.forEach(function(sel, i){
+      gsap.to(sel + " img", {y: i%2 ? 9 : -9, rotation: i%2 ? .8 : -.8,
+        duration: 2.6 + i*.45, yoyo:true, repeat:-1, ease:"sine.inOut"});
+    });
+  }
+
+  /* ---------- entrance ---------- */
+  var intro = gsap.timeline({defaults:{ease:"power3.out"}});
+  intro
+    .to("#preloader .word span", {y:0, duration:.7, stagger:.06}, 0)
+    .to("#preloader .bar i", {scaleX:1, duration:.85, ease:"power2.inOut"}, 0)
+    .to("#preloader", {yPercent:-100, duration:.8, ease:"power4.inOut", delay:.15,
+        onComplete:function(){ document.getElementById("preloader").style.display = "none"; }})
+    .from("h1 .line > span", {yPercent:115, duration:1.05, stagger:.14, ease:"power4.out"}, "-=.35")
+    .from(".hero-copy .eyebrow, .hero-sub, .hero-cta", {y:26, autoAlpha:0, duration:.8, stagger:.1}, "-=.7")
+    .from(".piece", {autoAlpha:0, duration:1.1, stagger:.12}, "-=.8")
+    .from(".piece-label, #heroStats, #swatches, #scrollHint, #crafted", {autoAlpha:0, y:16, duration:.8, stagger:.07}, "-=.8")
+    .from("header", {y:-30, autoAlpha:0, duration:.8}, "-=.9");
+
+  /* ---------- assembly scrub ---------- */
+  var steps = [
+    "Step 01 <em>The trousers set the line</em>",
+    "Step 02 <em>The shirt builds the posture</em>",
+    "Step 03 <em>The silk tie signs it</em>",
+    "Step 04 <em>The jacket closes the silhouette</em>"
+  ];
+  var caption = document.getElementById("stepCaption");
+  var nums = document.querySelectorAll(".rail .num");
+  var lastStep = -1;
+  function onAssemblyUpdate(self){
+    var p = self.progress;
+    document.getElementById("railFill").style.transform = "scaleY(" + p + ")";
+    var idx = p < .34 ? 0 : p < .5 ? 1 : p < .62 ? 2 : 3;
+    if(idx !== lastStep){
+      lastStep = idx;
+      caption.innerHTML = steps[idx];
+      nums.forEach(function(n,i){ n.classList.toggle("on", i === idx); });
+    }
+  }
+
+  function buildAssembly(cfg){
+    var vw = function(v){ return function(){ return v/100 * innerWidth; }; };
+    var vh = function(v){ return function(){ return v/100 * innerHeight; }; };
+    var tl = gsap.timeline({
+      defaults:{ease:"power2.inOut"},
+      scrollTrigger:{
+        trigger:"#stage", start:"top top", end:"+=" + cfg.distance,
+        pin:true, scrub:1, anticipatePin:1, invalidateOnRefresh:true,
+        onUpdate:onAssemblyUpdate
+      }
+    });
+    /* phase 1: hero furniture leaves, headline recedes */
+    tl.to(".piece-label, #swatches, #heroStats, #crafted, .plus, .orbits", {autoAlpha:0, y:-24, duration:1, ease:"power1.out"}, 0)
+      .to("#scrollHint", {autoAlpha:0, duration:.6}, 0)
+      .to("#heroCopy", {x:cfg.copyX, autoAlpha:0, duration:2.2, ease:"power1.inOut"}, .2)
+      .to("#stepCaption", {autoAlpha:1, duration:.7}, .8)
+    /* phase 2: pieces fly home, in tailoring order */
+      .fromTo("#piece-trousers",
+        {x:vw(cfg.trousers.x), y:vh(cfg.trousers.y), rotation:cfg.trousers.r, scale:cfg.trousers.s},
+        {x:0, y:0, rotation:0, scale:1, duration:3.4}, .6)
+      .fromTo("#piece-shirt",
+        {x:vw(cfg.shirt.x), y:vh(cfg.shirt.y), rotation:cfg.shirt.r, scale:cfg.shirt.s},
+        {x:0, y:0, rotation:0, scale:1, duration:3.4}, 1.4)
+      .fromTo("#piece-tie",
+        {x:vw(cfg.tie.x), y:vh(cfg.tie.y), rotation:cfg.tie.r, scale:cfg.tie.s},
+        {x:0, y:0, rotation:0, scale:1, duration:3}, 2.6)
+      .fromTo("#piece-jacket",
+        {x:vw(cfg.jacket.x), y:vh(cfg.jacket.y), rotation:cfg.jacket.r, scale:cfg.jacket.s},
+        {x:0, y:0, rotation:0, scale:1, duration:3.4}, 3.6)
+      .to("#outfitShadow", {opacity:1, duration:1.2}, 6.2)
+      .to("#stepCaption", {autoAlpha:0, duration:.6}, 6.8)
+    /* phase 3: assembled outfit becomes the worn suit */
+      .to(".piece", {autoAlpha:0, scale:.965, y:vh(1.5), duration:1.6, ease:"power1.inOut"}, 7.6)
+      .to("#outfitShadow", {opacity:0, duration:1}, 7.6)
+      .to("#gentleman", {autoAlpha:1, clipPath:"inset(0% 0% 0% 0%)", duration:1.9, ease:"power2.inOut"}, 7.7)
+      .fromTo("#finaleCopy", {autoAlpha:0, x:-46}, {autoAlpha:1, x:0, duration:1.5, ease:"power2.out"}, 8.3)
+      .to({}, {duration:.9});
+    return tl;
+  }
+
+  var mm = gsap.matchMedia();
+  mm.add("(min-width: 861px)", function(){
+    return buildAssembly({
+      distance:"240%", copyX:-70,
+      jacket:  {x:-13, y:1,  r:-9, s:1.52},
+      shirt:   {x:12.5,y:-5, r:7,  s:1.3},
+      tie:     {x:1,   y:15, r:16, s:1.18},
+      trousers:{x:18.5,y:9,  r:9,  s:1.14}
+    });
+  });
+  mm.add("(max-width: 860px)", function(){
+    return buildAssembly({
+      distance:"220%", copyX:0,
+      jacket:  {x:-17, y:7,  r:-8, s:1.28},
+      shirt:   {x:18,  y:1,  r:7,  s:1.08},
+      tie:     {x:-3,  y:19, r:15, s:1.1},
+      trousers:{x:17,  y:15, r:9,  s:.98}
+    });
+  });
+
+  /* mouse parallax over the hero (fades out once assembling) */
+  if(fine && !reduced){
+    var stage = document.getElementById("stage");
+    stage.addEventListener("mousemove", function(e){
+      if(window.scrollY > innerHeight * .25) return;
+      var dx = (e.clientX/innerWidth - .5), dy = (e.clientY/innerHeight - .5);
+      gsap.to(".orbits", {x:dx*-18, y:dy*-12, duration:.9, ease:"power2.out"});
+    });
+  }
+
+  /* ---------- section reveals, parallax, counters ---------- */
+  gsap.utils.toArray("[data-reveal]").forEach(function(el){
+    gsap.from(el, {y:44, autoAlpha:0, duration:1, ease:"power3.out",
+      scrollTrigger:{trigger:el, start:"top 88%"}});
+  });
+  gsap.to("#atelierImg", {yPercent:9, ease:"none",
+    scrollTrigger:{trigger:".craft-img", start:"top bottom", end:"bottom top", scrub:true}});
+  gsap.utils.toArray("[data-count]").forEach(function(el){
+    var end = parseInt(el.dataset.count, 10), obj = {v:0};
+    gsap.to(obj, {v:end, duration:1.8, ease:"power2.out",
+      scrollTrigger:{trigger:el, start:"top 90%"},
+      onUpdate:function(){ el.textContent = Math.round(obj.v).toLocaleString("en-US"); }});
+  });
+  gsap.from(".foot-word", {yPercent:34, autoAlpha:0, duration:1.2, ease:"power3.out",
+    scrollTrigger:{trigger:".foot-word", start:"top 96%"}});
+})();
+</script>
+</body>
+</html>
